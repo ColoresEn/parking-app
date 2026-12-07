@@ -1,25 +1,11 @@
-import type { Comment, User } from "@prisma/client";
+import type { User, Comment } from "@prisma/client";
 
-export type SafeComment = Omit<Comment, "createdAt"> & {
-  createdAt: string;
-  email:string;
-};
-
-
-
-export type SafeUser = Omit<
-  User,
-  "createdAt" | "updatedAt" | "emailVerified"
-> & {
+export type SafeUser = Omit<User, "createdAt" | "updatedAt" | "emailVerified"> & {
   createdAt: string;
   updatedAt: string;
   emailVerified: string | null;
-
-
 };
-export type safeComment = Omit<
-Comment,
-"createdAt" > & {
+
+export type SafeComment = Omit<Comment, "createdAt"> & {
   createdAt: string;
-  email: string | null;
-  };
+};

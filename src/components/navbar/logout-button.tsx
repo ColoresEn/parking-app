@@ -12,14 +12,6 @@ const LogoutButton = () => {
     });
   };
 
-  return (
-    <Button
-      className="w-full justify-start gap-2"
-      onClick={handleClick}
-    >
-      <LogOut className="h-4 w-4 shrink-0" />
-      Sign Out
-    </Button>
-  );
+  return <Button onClick={handleClick}> <LogOut className="mr-2 h-4 w-4" /> Sign Out</Button>;
 };
 export default LogoutButton;

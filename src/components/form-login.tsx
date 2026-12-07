@@ -5,13 +5,22 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { loginAction } from "@/actions/auth-action";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Film } from "lucide-react";
+/* import ButtonSocial from "./button-social";
+import { FaGithub, FaGoogle } from "react-icons/fa6"; */
 
 interface FormLoginProps {
   OAuthAccountNotLinked: boolean;
@@ -24,10 +33,13 @@ const FormLogin = ({ OAuthAccountNotLinked }: FormLoginProps) => {
 
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: {
+      email: "",
+      password: "",
+    },
   });
 
-  function onSubmit(values: z.infer<typeof loginSchema>) {
+  async function onSubmit(values: z.infer<typeof loginSchema>) {
     setError(null);
     startTransition(async () => {
       const response = await loginAction(values);
@@ -41,88 +53,61 @@ const FormLogin = ({ OAuthAccountNotLinked }: FormLoginProps) => {
   }
 
   return (
-    <main className=" flex items-center justify-center auth-panel bg-white/5 backdrop-blur-sm px-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-500/10">
-            <Film className="h-8 w-8 text-yellow-400" />
-          </div>
-          <h1 className="text-3xl font-bold text-white">Welcome back</h1>
-          <p className="mt-2 text-zinc-400">
-            Sign in to explore millions of movies
-          </p>
-        </div>
-
-        <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 p-8">
+    <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-6xl items-center justify-center px-4 py-12 sm:px-6">
+      <Card className="surface-panel w-full max-w-md border-border/80 bg-card/90">
+        <CardHeader className="space-y-2 text-center">
+          <CardTitle className="text-2xl font-semibold tracking-tight">Acceso</CardTitle>
+          <CardDescription>Inicia sesión para gestionar tu cuenta.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
           {OAuthAccountNotLinked && (
-            <div className="mb-6 rounded-lg bg-red-500/10 border border-red-500/20 p-4">
-              <p className="text-sm text-red-400" role="alert">
-                Sign in with the account you originally used to confirm your identity.
-              </p>
-            </div>
+            <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              Para confirmar tu identidad, accede con la misma cuenta que has utilizado antes.
+            </p>
           )}
-
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="login-email" className="text-white">Email</Label>
-              <Input
-                id="login-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                className="bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-yellow-500 focus:ring-yellow-500"
-                aria-invalid={Boolean(form.formState.errors.email)}
-                {...form.register("email")}
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder="nombre@ejemplo.com" type="email" autoComplete="email" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
-              {form.formState.errors.email && (
-                <p className="text-sm text-red-400">{form.formState.errors.email.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="login-password" className="text-white">Password</Label>
-              <Input
-                id="login-password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="Your password"
-                className="bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-yellow-500 focus:ring-yellow-500"
-                aria-invalid={Boolean(form.formState.errors.password)}
-                {...form.register("password")}
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Contraseña</FormLabel>
+                    <FormControl>
+                      <Input placeholder="••••••••" type="password" autoComplete="current-password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
-              {form.formState.errors.password && (
-                <p className="text-sm text-red-400">{form.formState.errors.password.message}</p>
-              )}
-            </div>
-
-            {error && (
-              <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-4">
-                <p className="text-sm text-red-400" role="alert">{error}</p>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-zinc-400">New here?</span>
-              <Link
-                href="/register"
-                className="font-semibold text-yellow-400 hover:text-yellow-300 transition-colors"
-              >
-                Create an account
-              </Link>
-            </div>
-
-            <Button
-              type="submit"
-              disabled={isPending}
-              className="w-full bg-yellow-500 text-black hover:bg-yellow-400"
-            >
-              {isPending ? "Signing in..." : "Sign in"}
-            </Button>
-          </form>
-        </div>
-      </div>
-    </main>
+              {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+              <Button type="submit" className="w-full" disabled={isPending}>
+                {isPending ? "Accediendo…" : "Enviar"}
+              </Button>
+              <p className="text-center text-sm text-muted-foreground">
+                ¿No tienes cuenta?{" "}
+                <Link className="font-medium text-primary transition-colors hover:text-primary/80" href="/register">
+                  Registrate
+                </Link>
+              </p>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
-
 export default FormLogin;

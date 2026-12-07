@@ -1,6 +1,6 @@
 "use server";
 
-import { signIn } from "@/auth";
+import { signIn } from "../../auth";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { loginSchema, registerSchema } from "@/lib/zod";
@@ -18,14 +18,15 @@ export const loginAction = async (values: z.infer<typeof loginSchema>) => {
     });
     
     return { success: true };
-  
+   
   } catch (error) {
     if (error instanceof AuthError) {
       return { error: error.cause?.err?.message };
     }
     return { error: "error 500" };
   }
-  
+
+  revalidatePath("/");
 };
 
 export const registerAction = async (

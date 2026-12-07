@@ -1,2 +1,0 @@
-✓ Running next.config.mjs took 29ms
-> Ready on http://localhost:\\.\pipe\933132ac-bb6e-41ef-a825-7da407348fa4

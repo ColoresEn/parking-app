@@ -35,7 +35,7 @@ export default function AdminNavigationLinks({
       className="surface-panel min-w-0 p-2 lg:p-4"
     >
       <div className="hidden border-b border-border px-3 pb-4 lg:block">
-        <p className="m-0 text-sm font-semibold">kikalequa.es</p>
+        <p className="m-0 text-sm font-semibold">Esoma Parking</p>
         <p className="m-0 mt-1 text-xs text-muted-foreground">
           Administración
         </p>

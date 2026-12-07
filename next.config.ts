@@ -18,29 +18,29 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "coin-images.coingecko.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "assets.coingecko.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "avatars.githubusercontent.com",
         pathname: "/**",
       },
       {
         protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "/**",
-      },
-           {
-        protocol: "https",
         hostname: "lh3.googleusercontent.com",
         pathname: "/**",
       },
-           {
+      {
         protocol: "https",
-        hostname: "themoviedb.org",
+        hostname: "images-assets.nasa.gov",
         pathname: "/**",
-      },
-       {
-        protocol: "https",
-        hostname: "image.tmdb.org",
-        pathname: "/**",
-      },
+      }
     ],
   },
   turbopack: {
