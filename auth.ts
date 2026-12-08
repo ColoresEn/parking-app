@@ -33,6 +33,25 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.role = user.role;
+      } else if (!token.role && token.sub) {
+        const existingUser = await db.user.findUnique({
+          where: { id: token.sub },
+          select: { role: true },
+        });
+        token.role = existingUser?.role;
+      }
+
+      return token;
+    },
+    async session({ session, token }) {
+      session.user.role = token.role;
+      return session;
+    },
+  },
   session: { strategy: "jwt" },
   events: {
     // El evento linkAccount se dispara cuando una cuenta (proveedor OAuth: GitHub, Google, Facebook, etc.)  se vincula a un usuario existente en tu base de datos.
