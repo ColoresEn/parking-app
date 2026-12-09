@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"QEPSERVER-10412-stderr-1796048233373.txt","computername":"QEPSERVER","pid":10412,"type":"stderr","created":1796048233373},{"file":"QEPSERVER-10412-stdout-1796048233370.txt","computername":"QEPSERVER","pid":10412,"type":"stdout","created":1796048233370},{"file":"QEPSERVER-11688-stderr-1796038028671.txt","computername":"QEPSERVER","pid":11688,"type":"stderr","created":1796038028671},{"file":"QEPSERVER-11688-stdout-1796038028669.txt","computername":"QEPSERVER","pid":11688,"type":"stdout","created":1796038028669},{"file":"QEPSERVER-1356-stderr-1796010731746.txt","computername":"QEPSERVER","pid":1356,"type":"stderr","created":1796010731746},{"file":"QEPSERVER-1356-stdout-1796010731744.txt","computername":"QEPSERVER","pid":1356,"type":"stdout","created":1796010731744},{"file":"QEPSERVER-16528-stderr-1796021512121.txt","computername":"QEPSERVER","pid":16528,"type":"stderr","created":1796021512121},{"file":"QEPSERVER-16528-stdout-1796021512118.txt","computername":"QEPSERVER","pid":16528,"type":"stdout","created":1796021512118},{"file":"QEPSERVER-19280-stderr-1796051719395.txt","computername":"QEPSERVER","pid":19280,"type":"stderr","created":1796051719395},{"file":"QEPSERVER-19280-stdout-1796051719393.txt","computername":"QEPSERVER","pid":19280,"type":"stdout","created":1796051719393},{"file":"QEPSERVER-19668-stderr-1796007337951.txt","computername":"QEPSERVER","pid":19668,"type":"stderr","created":1796007337951},{"file":"QEPSERVER-19668-stdout-1796007337949.txt","computername":"QEPSERVER","pid":19668,"type":"stdout","created":1796007337949},{"file":"QEPSERVER-4836-stderr-1796012923653.txt","computername":"QEPSERVER","pid":4836,"type":"stderr","created":1796012923653},{"file":"QEPSERVER-4836-stdout-1796012923651.txt","computername":"QEPSERVER","pid":4836,"type":"stdout","created":1796012923651},{"file":"QEPSERVER-6112-stderr-1796029694554.txt","computername":"QEPSERVER","pid":6112,"type":"stderr","created":1796029694554},{"file":"QEPSERVER-6112-stdout-1796029694552.txt","computername":"QEPSERVER","pid":6112,"type":"stdout","created":1796029694552},{"file":"QEPSERVER-6240-stderr-1796018129653.txt","computername":"QEPSERVER","pid":6240,"type":"stderr","created":1796018129653},{"file":"QEPSERVER-6240-stdout-1796018129651.txt","computername":"QEPSERVER","pid":6240,"type":"stdout","created":1796018129651},{"file":"QEPSERVER-692-stderr-1796044235939.txt","computername":"QEPSERVER","pid":692,"type":"stderr","created":1796044235939},{"file":"QEPSERVER-692-stdout-1796044235937.txt","computername":"QEPSERVER","pid":692,"type":"stdout","created":1796044235937},{"file":"QEPSERVER-9812-stderr-1796036105415.txt","computername":"QEPSERVER","pid":9812,"type":"stderr","created":1796036105415},{"file":"QEPSERVER-9812-stdout-1796036105413.txt","computername":"QEPSERVER","pid":9812,"type":"stdout","created":1796036105413}];
+        var lastUpdated = 1796051719724;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>

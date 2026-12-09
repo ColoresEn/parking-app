@@ -1,0 +1,2 @@
+✓ Running next.config.ts took 49ms
+> Ready on http://localhost:\\.\pipe\89a70ee8-ea5d-45eb-8fc6-b90bb976855e

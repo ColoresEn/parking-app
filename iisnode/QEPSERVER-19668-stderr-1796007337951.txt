@@ -1,0 +1,8 @@
+(node:19668) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:19668) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Error: The Server Reference ID did not match the expected format. Received "x".
+Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+    at Object.get (C:\Users\Quica\parkingesoma4\.next\server\chunks\ssr\[root-of-the-server]__0oisk012qnjaf._.js:11:2929)
+    at async m (C:\Users\Quica\parkingesoma4\.next\server\chunks\ssr\[root-of-the-server]__0h851raekexyy._.js:1:11994)
+    at async n (C:\Users\Quica\parkingesoma4\.next\server\chunks\ssr\[root-of-the-server]__0h851raekexyy._.js:2:4598)
