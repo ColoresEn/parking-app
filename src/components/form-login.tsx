@@ -56,7 +56,9 @@ const FormLogin = ({ OAuthAccountNotLinked }: FormLoginProps) => {
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-6xl items-center justify-center px-4 py-12 sm:px-6">
       <Card className="surface-panel w-full max-w-md border-border/80 bg-card/90">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-2xl font-semibold tracking-tight">Acceso</CardTitle>
+          <CardTitle as="h1" className="text-2xl font-semibold tracking-tight">
+            Acceso
+          </CardTitle>
           <CardDescription>Inicia sesión para gestionar tu cuenta.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -74,7 +76,16 @@ const FormLogin = ({ OAuthAccountNotLinked }: FormLoginProps) => {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="nombre@ejemplo.com" type="email" autoComplete="email" {...field} />
+                      <Input
+                        placeholder="nombre@ejemplo.com"
+                        type="email"
+                        autoComplete="email"
+                        name={field.name}
+                        value={field.value}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -87,7 +98,16 @@ const FormLogin = ({ OAuthAccountNotLinked }: FormLoginProps) => {
                   <FormItem>
                     <FormLabel>Contraseña</FormLabel>
                     <FormControl>
-                      <Input placeholder="••••••••" type="password" autoComplete="current-password" {...field} />
+                      <Input
+                        placeholder="••••••••"
+                        type="password"
+                        autoComplete="current-password"
+                        name={field.name}
+                        value={field.value}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
