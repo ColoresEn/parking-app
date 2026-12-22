@@ -51,7 +51,9 @@ const FormRegister = () => {
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-6xl items-center justify-center px-4 py-12 sm:px-6">
       <Card className="surface-panel w-full max-w-md border-border/80 bg-card/90">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-2xl font-semibold tracking-tight">Crear cuenta</CardTitle>
+          <CardTitle as="h1" className="text-2xl font-semibold tracking-tight">
+            Crear cuenta
+          </CardTitle>
           <CardDescription>Regístrate para gestionar tus reservas.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -64,7 +66,16 @@ const FormRegister = () => {
                   <FormItem>
                     <FormLabel>Nombre</FormLabel>
                     <FormControl>
-                      <Input placeholder="Tu nombre" type="text" autoComplete="name" {...field} />
+                      <Input
+                        placeholder="Tu nombre"
+                        type="text"
+                        autoComplete="name"
+                        name={field.name}
+                        value={field.value}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -77,7 +88,16 @@ const FormRegister = () => {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="nombre@ejemplo.com" type="email" autoComplete="email" {...field} />
+                      <Input
+                        placeholder="nombre@ejemplo.com"
+                        type="email"
+                        autoComplete="email"
+                        name={field.name}
+                        value={field.value}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -90,7 +110,16 @@ const FormRegister = () => {
                   <FormItem>
                     <FormLabel>Contraseña</FormLabel>
                     <FormControl>
-                      <Input placeholder="Mínimo 6 caracteres" type="password" autoComplete="new-password" {...field} />
+                      <Input
+                        placeholder="Mínimo 6 caracteres"
+                        type="password"
+                        autoComplete="new-password"
+                        name={field.name}
+                        value={field.value}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
